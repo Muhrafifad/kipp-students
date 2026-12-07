@@ -1,0 +1,49 @@
+---
+title: "Notebook S-C02: Melatih Mahasiswa Memeriksa Hasil Analisis Data Sebelum Memercayainya"
+subtitle: "Paper TAIDA Individu · II2100 Komunikasi Interpersonal dan Publik"
+author: "Muhammad Rafi Fadillah (18225115) · Tim 08"
+date: 2026-12-07
+lang: id
+format:
+  html:
+    toc: false
+    number-sections: false
+    link-external-newwindow: true
+---
+
+## Abstrak
+
+Dalam satu dataset survei, empat dari lima mahasiswa yang tampak janggal ternyata hanya jejak dari cara data kosong diisi. Kesalahan seperti ini mudah luput karena banyak mahasiswa menganggap hasil analisis sudah benar begitu kodenya berjalan tanpa error. Paper ini mempromosikan S-C02, panduan praktik dan notebook pandas–matplotlib yang melatih pengguna memeriksa hasil sebelum memercayainya, dengan kerangka TAIDA (Target, Audience, Intent, Design, Action). S-C02 telah diuji di dua lingkungan dan direview lintas tim, dan pengujian itu menemukan satu ketergantungan pustaka yang sebelumnya tidak tercatat.
+
+*Kata kunci: reproduksibilitas, pembersihan data, pandas, visualisasi, TAIDA*
+
+## 1. Target dan Audience
+
+Audiens S-C02 adalah mahasiswa tahun awal hingga menengah yang sudah menguasai dasar Python dan pandas, lalu perlu mengolah data survei atau data akademik untuk praktikum, organisasi, atau tugas akhir. Targetnya, setelah memakai S-C02 pengguna mampu menjalankan notebook tanpa error, mencocokkan hasil dengan nilai acuan, dan menulis interpretasi tanpa klaim sebab-akibat.
+
+## 2. Intent: Mengapa Verifikasi Perlu Dibiasakan
+
+Tujuan komunikasi paper ini adalah mengajak audiens membiasakan verifikasi. Tutorial umumnya berfokus pada sintaks, padahal mencatat versi perangkat lunak, menetapkan *seed*, dan menyimpan data mentah adalah syarat dasar agar analisis dapat diulang orang lain (Sandve dkk., 2013).
+
+Kebutuhan itu terlihat pada dataset latihan bersama Tim 07: 150 baris sintetis dengan desimal berformat koma, delapan duplikat NIM, dan nilai mustahil seperti IPK 4,78, yang menyisakan 142 mahasiswa unik setelah dibersihkan. Aturan yang mencari mahasiswa dengan jam belajar 15 jam atau lebih tetapi IPK 2,80 atau lebih rendah menemukan lima orang, namun empat di antaranya memiliki jam belajar tepat 15,0, yaitu nilai median pengisi data kosong. Korelasi jam belajar dengan IPK pun bergeser dari r = 0,727 menjadi 0,792 bila baris kosong dikeluarkan. Keputusan pembersihan data ternyata ikut menentukan kesimpulan.
+
+## 3. Design: Rancangan dan Pengujian S-C02
+
+S-C02 dirancang sebagai notebook lima tahap yang masing-masing diakhiri pemeriksaan otomatis, sehingga pengguna langsung tahu kapan langkahnya berhasil. Tahap pertama mencatat versi pustaka, *seed*, dan SHA-256 data. Tahap kedua menghapus duplikat NIM, mengarantina nilai mustahil, dan mengisi data kosong dengan median. Tahap ketiga meringkas data per program studi dengan `groupby` (McKinney, 2010). Tahap keempat membandingkan Pearson dan Spearman pada tiga skenario penanganan data kosong; Spearman dihitung sebagai Pearson atas peringkat sehingga cukup memakai pandas, numpy, dan matplotlib (Harris dkk., 2020; Hunter, 2007). Tahap kelima membuat grafik yang menampilkan semua titik, menandai nilai imputasi, dan memeriksa residu. Regresi berganda menunjukkan koefisien jam belajar turun dari 0,0552 menjadi 0,0296 setelah kehadiran dan nilai tugas dikontrol, sehingga pengguna diingatkan bahwa korelasi tidak sama dengan pengaruh.
+
+Rancangan ini sudah diuji. Notebook dijalankan penuh di Jupyter lokal penulis (Python 3.14, pandas 3.1.2) dan di Google Colab oleh reviewer Tim 09. Pengujian lokal menemukan bahwa versi awal diam-diam memerlukan `scipy`, berlawanan dengan klaim keluaran AI di dokumen; hal ini tidak terdeteksi di Colab yang sudah memasang `scipy`. Setelah diperbaiki, hasilnya tetap ρ = 0,728. Lima temuan reviewer juga sudah direvisi sehingga status artefak menjadi *reviewed*, dan artefak telah digabungkan ke repositori utama.
+
+## 4. Action: Cara Mencoba dan Batasan
+
+Audiens dapat mencoba S-C02 dalam sekitar sepuluh menit. Klon repositori [KIPP Triune Academic Commons](https://github.com/azral1962/kipp-triune-academic-commons), pasang pandas, numpy, matplotlib, dan notebook, lalu buka `notebooks/04_02_02_pandas_matplotlib_reproduksibilitas.ipynb` dan jalankan *Restart & Run All*. Keberhasilan ditandai oleh seluruh pemeriksaan `[PASS]` serta angka 142 mahasiswa unik dan r = 0,727. Sebagai latihan pertama, ubah ambang IPK pada aturan kehadiran rendah menjadi 3,20 dan periksa apakah hasilnya tiga baris. Umpan balik dapat dikirim lewat Issue atau [Pull Request #29](https://github.com/azral1962/kipp-triune-academic-commons/pull/29).
+
+Batasannya, dataset bersifat sintetis, imputasi median menyempitkan sebaran data, dan uji pengguna di luar Tim 08 baru melibatkan satu penguji.
+
+*Catatan penggunaan AI: draf kode dan paper disusun dengan bantuan AI (Claude, Anthropic), lalu diperiksa dan direvisi penulis; setiap angka diverifikasi dengan menjalankan ulang notebook.*
+
+## Daftar Pustaka
+
+1. Harris, C. R., dkk. (2020). Array programming with NumPy. *Nature*, 585, 357–362. <https://doi.org/10.1038/s41586-020-2649-2>
+2. Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95. <https://doi.org/10.1109/MCSE.2007.55>
+3. McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. <https://doi.org/10.25080/Majora-92bf1922-00a>
+4. Sandve, G. K., dkk. (2013). Ten simple rules for reproducible computational research. *PLoS Computational Biology*, 9(10), e1003285. <https://doi.org/10.1371/journal.pcbi.1003285>

@@ -1,0 +1,121 @@
+---
+pagetitle: "S-C02 · Slide TAIDA · Muhammad Rafi Fadillah"
+lang: id
+format:
+  revealjs:
+    slide-number: true
+    footer: "S-C02 Notebook Pandas dan Matplotlib · Muhammad Rafi Fadillah (18225115) · Tim 08"
+    theme: simple
+    width: 1280
+    height: 720
+    include-in-header:
+      text: |
+        <style>
+        .reveal h2 { font-size: 1.3em; line-height: 1.25; text-transform: none; }
+        .reveal .slides section { font-size: 0.8em; }
+        .reveal .angka { font-size: 2.6em; font-weight: 700; color: #c2410c; line-height: 1; margin: 0.1em 0; }
+        .reveal .kecil { font-size: 0.7em; color: #555; }
+        .reveal blockquote { font-size: 0.95em; width: 90%; }
+        .reveal .slides section p, .reveal .slides section li, .reveal blockquote p { text-align: justify; }
+        .reveal .angka p, .reveal figcaption, .reveal .quarto-figure p { text-align: center; }
+        </style>
+---
+
+## S-C02 melatih mahasiswa memeriksa hasil analisis data sebelum memercayainya
+
+Muhammad Rafi Fadillah (18225115) · Tim 08 · pemilik Skill S-C02 (04.02.02)
+
+Skill ini ditujukan untuk mahasiswa yang sudah bisa dasar Python dan `pandas`, lalu mengolah data survei atau data akademik untuk praktikum, organisasi, atau tugas akhir. Prasyaratnya K-C02 dan S-C01.
+
+Targetnya sederhana: pengguna bisa menjalankan ulang notebook sampai semua pemeriksaan lolos, membedakan temuan nyata dari efek pengolahan data, dan menulis kesimpulan tanpa klaim sebab-akibat.
+
+> Dari *"kodenya jalan berarti hasilnya benar"* menjadi *"hasil baru dipercaya setelah bisa diulang dan diperiksa"*.
+
+::: notes
+(±45 detik) Perkenalkan diri dan Skill S-C02. Sasaran saya mahasiswa yang sudah bisa pandas dasar, tapi belum terbiasa memeriksa hasilnya sendiri. Satu kalimat yang perlu diingat audiens ada di kutipan bawah.
+:::
+
+## Notebook yang berjalan tanpa error tetap bisa menghasilkan kesimpulan yang salah
+
+:::: {.columns}
+::: {.column width="45%"}
+Saya mencari mahasiswa yang belajar minimal 15 jam per minggu, tapi IPK-nya 2,80 ke bawah. Hasilnya lima orang.
+
+::: {.angka}
+4 dari 5
+:::
+
+ternyata punya jam belajar tepat **15,0**, yaitu nilai median yang dipakai untuk mengisi data kosong. Hanya satu mahasiswa yang datanya asli.
+
+Korelasi jam belajar dan IPK juga bergeser dari **0,727** ke **0,792**, hanya karena cara menangani data kosong berbeda. Tidak ada error, jadi tidak ada yang curiga.
+:::
+::: {.column width="55%"}
+![Lingkaran oranye = jam belajar hasil imputasi median](https://raw.githubusercontent.com/azral1962/kipp-triune-academic-commons/main/visuals/04_02_02_verifikasi_residu_korelasi.png)
+:::
+::::
+
+::: notes
+(±1 menit) Buka dengan pertanyaan: "Kalau notebook bilang ada lima mahasiswa aneh, apakah kalian langsung percaya?" Tunjuk titik oranye di grafik. Tekankan bahwa masalah ini penting justru karena tidak memunculkan error, sehingga kesimpulan yang salah bisa terbawa ke laporan, rapat organisasi, atau TA.
+:::
+
+## Masalah ini nyata di dunia akademik: hasil analisis sering tidak bisa diulang dan korelasi dibaca sebagai sebab
+
+:::: {.columns}
+::: {.column width="50%"}
+**Hasil yang tidak bisa diulang**
+
+Analisis komputasional seharusnya bisa dijalankan ulang orang lain dengan hasil yang sama (Sandve dkk., 2013).
+
+Notebook saya sendiri awalnya gagal di syarat ini. Di Colab notebook berjalan lancar, tapi di laptop saya muncul `ModuleNotFoundError` karena kodenya diam-diam butuh `scipy`.
+:::
+::: {.column width="50%"}
+**Korelasi yang dibaca sebagai sebab**
+
+Korelasi hanya menunjukkan asosiasi, bukan sebab-akibat (Altman & Krzywinski, 2015).
+
+Di data ini, koefisien jam belajar turun **46%** (0,0552 → 0,0296) setelah kehadiran dan nilai tugas ikut dihitung. Jadi klaim "belajar lebih lama pasti menaikkan IPK" tidak didukung data.
+:::
+::::
+
+[Sandve, G. K., dkk. (2013). *PLoS Comput Biol* 9(10): e1003285 · Altman, N. & Krzywinski, M. (2015). *Nature Methods* 12: 899–900]{.kecil}
+
+::: notes
+(±1 menit) Hubungkan ke masalah ilmiah yang lebih luas. Ada dua kesalahan yang sering muncul, dan untuk masing-masing saya punya bukti dari notebook saya sendiri, bukan cuma dari teori.
+:::
+
+## Kontribusi saya: notebook lima tahap yang setiap langkahnya bisa diperiksa dan diulang orang lain
+
+:::: {.columns}
+::: {.column width="50%"}
+S-C02 mengajak pengguna mencatat lingkungan kerja, membersihkan data (150 → 142 mahasiswa), meringkas per program studi, membandingkan tiga skenario penanganan data kosong, lalu memeriksa grafik dan residu. Setiap tahap dikunci dengan `assert`, jadi notebook langsung berhenti kalau ada hasil yang tidak sesuai.
+
+Masalah `scipy` saya perbaiki dengan menghitung Spearman sebagai Pearson atas peringkat. Hasilnya tetap **0,728**.
+
+Notebook sudah diuji di Jupyter lokal dan Google Colab, direview Tim 09, dan berstatus **reviewed** di Pull Request #29.
+
+[Peran: saya merancang dan memverifikasi · dataset dari Tim 07, review oleh Tim 09 · AI membantu draf kode, semua angka saya periksa ulang]{.kecil}
+:::
+::: {.column width="50%"}
+![Distribusi IPK dan jam belajar per program studi; titik hasil imputasi ditandai](https://raw.githubusercontent.com/azral1962/kipp-triune-academic-commons/main/visuals/04_02_02_distribusi_prodi.png)
+:::
+::::
+
+::: notes
+(±1 menit) Jelaskan bahwa notebook ini menjawab dua masalah akademik di slide sebelumnya: assert dan checksum untuk reproduksibilitas, tiga skenario dan residu untuk mencegah kesimpulan berlebihan. Ceritakan perbaikan scipy sebagai bukti bahwa keluaran AI saya uji, bukan saya salin begitu saja.
+:::
+
+## Sepuluh menit cukup untuk mencoba S-C02 dan membuktikan hasilnya sama di komputer Anda
+
+Cukup pasang `pandas`, `numpy`, `matplotlib`, dan `notebook`, tanpa perlu `scipy`. Setelah itu:
+
+1. Buka `notebooks/04_02_02_pandas_matplotlib_reproduksibilitas.ipynb`
+2. Jalankan *Restart & Run All*, lalu pastikan semua pemeriksaan menampilkan `[PASS]` dan angkanya sama: **142 mahasiswa** dan **r = 0,727**
+3. Untuk latihan pertama, ubah ambang IPK Aturan A ke 3,20 dan cek apakah hasilnya tiga baris
+
+Temuan dan saran bisa dikirim lewat komentar atau Issue di <https://github.com/azral1962/kipp-triune-academic-commons>.
+
+[Batasan: dataset sintetis dengan NIM fiktif, baru diuji oleh tim mitra, dan angka korelasi bergantung pada pilihan penanganan data kosong.]{.kecil}
+
+::: notes
+(±1 menit) Tutup dengan ajakan konkret. Kalau ada waktu, tunjukkan langsung notebook berjalan sampai [PASS]. Sebutkan batasan dengan jujur, lalu buka sesi pertanyaan.
+:::
