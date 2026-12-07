@@ -2,12 +2,15 @@ project:
   type: website
   output-dir: docs
   resources:
+    - "portfolio/UAS/bukti/**"
     - "assets/**"
     - "slides-pdf/*.pdf"
   render:
     - "*.qmd"
     - "course/*.qmd"
     - "portfolio/*.qmd"
+    - "portfolio/UTS/*.qmd"
+    - "portfolio/UAS/*.qmd"
     - "examples/*.qmd"
     - "assessment/*.qmd"
     - "lk/*.qmd"
@@ -91,6 +94,7 @@ website:
         - portfolio/week-13.qmd
         - portfolio/week-14.qmd
         - portfolio/week-15.qmd
+        - portfolio/UAS/index.qmd
     - id: assessment
       title: "Assessment"
       style: docked
